@@ -439,6 +439,9 @@ do
     styles = {
       comments = { italic = false }, -- Disable italics in comments
     },
+    -- The default comment colour is 2.8:1 against the background, hard to read.
+    -- #8a91b8 is 5.5:1: easy to read, and still quieter than the code itself.
+    on_colors = function(c) c.comment = '#8a91b8' end,
     -- The default gutter colour is 1.7:1 against the background, too faint to
     -- read. dark5 is 4.1:1: readable, and still quieter than the code itself.
     -- relativenumber draws the other lines with LineNrAbove/Below, so set all three.
