@@ -411,6 +411,17 @@ do
   require('neogit').setup {}
   vim.keymap.set('n', '<leader>gg', '<cmd>Neogit<cr>', { desc = 'Neogit' })
 
+  -- What this branch changed since it left origin/develop, as a merge request shows it.
+  -- --imply-local puts the real files on the right: uncommitted edits show, and LSP works.
+  -- Pressed again inside the view, it closes it.
+  vim.keymap.set('n', '<leader>gd', function()
+    if require('diffview.lib').get_current_view() then
+      vim.cmd 'DiffviewClose'
+    else
+      vim.cmd 'DiffviewOpen origin/develop...HEAD --imply-local'
+    end
+  end, { desc = '[G]it [D]iff against origin/develop' })
+
   -- Useful plugin to show you pending keybinds.
   vim.pack.add { gh 'folke/which-key.nvim' }
   require('which-key').setup {
@@ -422,6 +433,7 @@ do
       { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
+      { '<leader>g', group = '[G]it' },
       { '<leader>y', group = '[Y]ank path' },
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
