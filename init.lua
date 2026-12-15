@@ -209,6 +209,24 @@ do
   vim.keymap.set('n', '<leader>yn', yank_path('t', 'File name'), { desc = 'Yank file [N]ame' })
   vim.keymap.set('n', '<leader>yd', yank_path('p:h', 'Directory'), { desc = 'Yank [D]irectory' })
 
+  -- Swap between an Angular component and its template. The .html shares the
+  -- component's name, so this works from any line and needs no language server.
+  -- From .spec.ts, .scss or .css it also goes to the .html.
+  vim.keymap.set('n', '<leader>a', function()
+    local file = vim.api.nvim_buf_get_name(0)
+    local base = file:match '^(.*)%.spec%.ts$' or file:match '^(.*)%.[^./]+$'
+    if not base then
+      vim.notify('Buffer has no file extension', vim.log.levels.WARN)
+      return
+    end
+    local target = base .. (file:match '%.html$' and '.ts' or '.html')
+    if not vim.uv.fs_stat(target) then
+      vim.notify('No ' .. vim.fn.fnamemodify(target, ':t'), vim.log.levels.WARN)
+      return
+    end
+    vim.cmd.edit(vim.fn.fnameescape(target))
+  end, { desc = 'Swap [A]ngular .ts and .html' })
+
   -- Diagnostic Config & Keymaps
   --  See `:help vim.diagnostic.Opts`
   vim.diagnostic.config {
