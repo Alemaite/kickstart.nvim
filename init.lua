@@ -440,6 +440,19 @@ do
     end
   end, { desc = '[G]it [D]iff against origin/develop' })
 
+  -- Hide whitespace-only changes (indent, spaces inside a line) in diff
+  -- windows such as Diffview, or show them again. Every open diff redraws at
+  -- once. Neogit's own list does not use 'diffopt', so it always shows them.
+  vim.keymap.set('n', '<leader>ti', function()
+    local on = vim.tbl_contains(vim.opt.diffopt:get(), 'iwhiteall')
+    if on then
+      vim.opt.diffopt:remove 'iwhiteall'
+    else
+      vim.opt.diffopt:append 'iwhiteall'
+    end
+    vim.notify(on and 'Diff shows whitespace changes' or 'Diff hides whitespace changes')
+  end, { desc = '[T]oggle diff [I]gnore whitespace' })
+
   -- Useful plugin to show you pending keybinds.
   vim.pack.add { gh 'folke/which-key.nvim' }
   require('which-key').setup {
